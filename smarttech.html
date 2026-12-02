@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartTech | Smart Campus LAN Helpdesk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0a0e1f;--bg2:#141a35;--glass:#ffffff12;--bd:#ffffff22;--ink:#eef1ff;--mute:#9aa4cf;--c1:#22d3ee;--c2:#f472b6;--c3:#a3e635;--warn:#fbbf24;--bad:#fb7185;--field:#0a0e1f99;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1f3ff;--bg2:#dfe4ff;--glass:#ffffffb8;--bd:#c9d0f0;--ink:#161a3a;--mute:#555f8f;--c1:#0891b2;--c2:#db2777;--c3:#4d7c0f;--warn:#b45309;--bad:#e11d48;--field:#ffffffcc;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f1f3ff;--bg2:#dfe4ff;--glass:#ffffffb8;--bd:#c9d0f0;--ink:#161a3a;--mute:#555f8f;--c1:#0891b2;--c2:#db2777;--c3:#4d7c0f;--warn:#b45309;--bad:#e11d48;--field:#ffffffcc;color-scheme:light}
+html{scroll-padding-top:70px}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,var(--bg2),transparent),var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.1}
+.hero{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;padding:90px 20px 40px;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hero>div{position:relative;max-width:760px}
+.hero h1{font-size:clamp(40px,8vw,84px);font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--c1),var(--c2) 60%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:clamp(16px,2.4vw,21px);margin:16px 0 26px}
+.btn{display:inline-block;border:0;border-radius:99px;padding:12px 26px;font:700 15px "DM Sans",sans-serif;cursor:pointer;color:#0a0e1f;background:linear-gradient(90deg,var(--c1),var(--c3));text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #22d3ee55}.btn.g{background:var(--glass);color:var(--ink);border:1px solid var(--bd)}.btn.s{padding:8px 16px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.top{position:sticky;top:0;z-index:9;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px;padding-top:calc(10px + env(safe-area-inset-top,0px));backdrop-filter:blur(14px);background:linear-gradient(90deg,#6d28d9,#db2777);border-bottom:1px solid #ffffff33}
+.top a{color:#ffffffcc;text-decoration:none;font-size:13px;font-weight:500;padding:6px 12px;border-radius:99px}.top a:hover,.top a.on{color:#fff;background:#ffffff33}
+main{max-width:1060px;margin:auto;padding:20px 16px 60px}
+section{margin:70px 0}
+.lab{font:700 12px Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c1)}
+section>h2{font-size:clamp(28px,5vw,44px);margin:6px 0 20px;letter-spacing:-.02em}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:22px;padding:20px;backdrop-filter:blur(12px);position:relative}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;color:var(--mute)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+input[type=checkbox]{width:auto}input[type=range]{padding:0;accent-color:var(--c1)}
+:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.err{font-size:12.5px;color:var(--bad);min-height:17px;margin-top:3px}.ok{color:var(--c3)}.bad{color:var(--bad)}
+.log{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--field);border-radius:14px;padding:12px;min-height:84px;white-space:pre-wrap;margin-top:12px;border:1px solid var(--bd)}
+svg text{fill:var(--ink);font:600 11.5px "DM Sans",sans-serif}
+.nd rect{fill:var(--bg2);stroke:var(--c1);stroke-width:1.6}.nd.s rect{stroke:var(--c3)}.nd.r rect{stroke:var(--c2);fill:#f472b622}.nd{cursor:pointer}.nd:hover rect{fill:var(--glass)}
+.ln{stroke:var(--mute);stroke-width:1.6;opacity:.5}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left}th{color:var(--mute)}
+.seg{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.seg span{width:48px;height:48px;border-radius:14px;border:2px solid var(--bd);display:grid;place-items:center;font:700 16px Sora;transition:.35s}
+.seg .win{border-color:var(--c1);box-shadow:0 0 18px #22d3ee55}.seg .acked{background:var(--c3);color:#0a0e1f;border-color:var(--c3)}.seg .lost{background:var(--bad);color:#fff;border-color:var(--bad);transform:scale(.85)}
+.bar{height:34px;border-radius:12px;margin:8px 0;padding:6px 12px;font-size:13px;font-weight:700;color:#0a0e1f;white-space:nowrap;transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.phone{width:292px;height:580px;border-radius:40px;border:9px solid #1d2447;background:var(--bg);margin:auto;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px #0008,0 0 60px #22d3ee22}
+.scs{flex:1;position:relative;overflow:hidden}
+.sc{position:absolute;inset:0;padding:16px;overflow:auto;opacity:0;pointer-events:none;transition:all .3s ease-out}.sc.on{opacity:1;pointer-events:auto;transform:none!important}
+#p-rep,#p-st{transform:translateX(100%)}#p-ok{transform:scale(.6)}
+.pn{display:flex;border-top:1px solid var(--bd)}.pn button{flex:1;background:none;border:0;color:var(--mute);padding:12px 0;font:600 12px "DM Sans";cursor:pointer}.pn button.on{color:var(--c1);box-shadow:inset 0 2px var(--c1)}
+.st{display:flex;justify-content:space-between;align-items:center;background:var(--glass);border:1px solid var(--bd);border-radius:14px;padding:11px 13px;margin:9px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c3);box-shadow:0 0 10px var(--c3);display:inline-block;margin-right:6px}.dot.b{background:var(--warn);box-shadow:0 0 10px var(--warn)}
+.tick{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c3));display:grid;place-items:center;font-size:44px;color:#0a0e1f;margin:40px auto 14px}
+.chip{border:0;border-radius:99px;padding:3px 11px;font:700 11.5px "DM Sans";cursor:pointer;color:#0a0e1f}
+.demo{width:100px;height:100px;border-radius:24px;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;font:800 18px Sora;color:#fff;margin:auto}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes slide{from{transform:translateX(-90px);opacity:0}to{transform:none;opacity:1}}@keyframes scale{from{transform:scale(.1)}to{transform:scale(1)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-50px)}70%{transform:translateY(0)}85%{transform:translateY(-14px)}}
+.rv{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<header class="hero"><canvas id="cv"></canvas><div><div class="lab">Smart Campus LAN Helpdesk</div><h1>SmartTech</h1><p>Design the network, watch the packets move, and file the fault ticket.</p><a class="btn" href="#lan" data-s>Start exploring</a></div></header>
+<div class="top" id="top"></div>
+<main>
+<section id="lan" class="rv"><div class="lab">Practical 1 and 2</div><h2>LAN and addressing</h2>
+<div class="g2"><div class="card"><svg viewBox="0 0 640 270" width="100%" aria-label="Topology"><g id="lines"></g><g id="nodes"></g><g id="pk"></g></svg><div id="info" class="log" style="min-height:42px">Tap a device.</div></div>
+<div class="card"><label for="src">From</label><select id="src"><option>PC0</option><option>PC1</option></select><label for="dst">To</label><select id="dst"><option>Server0</option><option>PC2</option><option>Laptop0</option><option>PC1</option></select>
+<label><input type="checkbox" id="wg"> Wrong gateway on source (192.168.10.254)</label><div class="row"><button class="btn s" id="ping">Send ping</button></div><div id="pout" class="log"></div>
+<label for="ipin">Check an IPv4 or IPv6 address</label><input id="ipin" placeholder="192.168.20.15 or 2001:db8:30::10"><div id="ipout" class="err"></div></div></div>
+<div class="card" style="margin-top:16px"><table><tr><th>Segment</th><th>IPv4</th><th>IPv6</th><th>Gateway</th></tr><tr><td>Lab</td><td>192.168.10.0/24</td><td>2001:DB8:10::/64</td><td>.1 / ::1</td></tr><tr><td>Library</td><td>192.168.20.0/24</td><td>2001:DB8:20::/64</td><td>.1 / ::1</td></tr><tr><td>Server</td><td>192.168.30.0/24</td><td>2001:DB8:30::/64</td><td>.1 / ::1</td></tr></table></div></section>
+
+<section id="tcp" class="rv"><div class="lab">Practical 3</div><h2>TCP three-way handshake</h2>
+<div class="card"><svg viewBox="0 0 600 170" width="100%"><text x="40" y="18">PC0</text><text x="520" y="18">Server0</text><line x1="60" y1="28" x2="60" y2="165" stroke="var(--mute)" opacity=".5"/><line x1="540" y1="28" x2="540" y2="165" stroke="var(--mute)" opacity=".5"/><g id="ar"></g><circle id="tp" r="7" fill="var(--c1)" cx="-20" cy="-20"/></svg>
+<div class="row"><button class="btn s" id="tn">Send next segment</button><button class="btn s g" id="tr">Reset</button></div>
+<table><thead><tr><th>Segment</th><th>Flags</th><th>Seq</th><th>Ack</th><th>Window</th></tr></thead><tbody id="tt"></tbody></table></div></section>
+
+<section id="flow" class="rv"><div class="lab">Practical 4</div><h2>Flow control and error control</h2>
+<div class="card"><div id="sg" class="seg"></div><div class="row"><label style="margin:0">Window <b id="wv">3</b></label><input type="range" id="ws" min="1" max="6" value="3" style="width:150px"><label style="margin:0"><input type="checkbox" id="ls"> Lose segment 5</label><button class="btn s" id="fs">Send window</button><button class="btn s g" id="fr">Reset</button></div><div id="fl" class="log"></div></div></section>
+
+<section id="quic" class="rv"><div class="lab">Practical 5</div><h2>QUIC against TCP + TLS</h2>
+<div class="card"><label for="rtt">Round-trip time: <b id="rv">60</b> ms</label><input type="range" id="rtt" min="10" max="300" value="60"><div id="qb" style="margin-top:12px"></div>
+<table><tr><th></th><th>QUIC</th><th>TCP + TLS</th></tr><tr><td>Transport</td><td>UDP 443</td><td>TCP 443</td></tr><tr><td>Streams</td><td>Independent</td><td>One ordered stream</td></tr><tr><td>Checksum</td><td>UDP: header and data</td><td>TCP with pseudo-header</td></tr><tr><td>Used by</td><td>HTTP/3, YouTube</td><td>HTTP/2, email</td></tr></table></div></section>
+
+<section id="app" class="rv"><div class="lab">Practical 6, 7 and 9</div><h2>Helpdesk app</h2>
+<div class="phone"><div class="scs">
+<div class="sc on" id="p-home"><h3 style="margin-bottom:8px">Network status</h3><div class="st"><span><span class="dot"></span>Lab</span><small>Online</small></div><div class="st"><span><span class="dot" id="ld"></span>Library</span><small id="lt">Online</small></div><div class="st"><span><span class="dot"></span>Server</span><small>Online</small></div><button class="btn" style="width:100%;margin-top:14px" data-go="rep">Report issue</button></div>
+<div class="sc" id="p-rep"><h3>Report a fault</h3><label for="fn">Name</label><input id="fn"><div class="err" id="en"></div><label for="fr2">Roll no (CS21045)</label><input id="fr2"><div class="err" id="er"></div><label for="fi">IP address</label><input id="fi" placeholder="192.168.10.10"><div class="err" id="ei"></div><label for="ft">Issue</label><select id="ft"><option>No connectivity</option><option>Slow network</option><option>Wrong gateway</option></select><label for="fd">Description</label><textarea id="fd" rows="3"></textarea><div class="err" id="ed"></div><button class="btn" style="width:100%" id="sb">Submit ticket</button></div>
+<div class="sc" id="p-st"><h3>My tickets</h3><div id="tl"></div></div>
+<div class="sc" id="p-ok"><div class="tick">&#10003;</div><h3 style="text-align:center">Ticket submitted</h3><p id="om" style="text-align:center;color:var(--mute)"></p><button class="btn" style="width:100%" data-go="st">View status</button></div>
+</div><div class="pn"><button class="on" data-go="home">Home</button><button data-go="rep">Report</button><button data-go="st">Status</button></div></div></section>
+
+<section id="anim" class="rv"><div class="lab">Practical 10</div><h2>Animations</h2>
+<div class="card"><div class="row" id="ab" style="justify-content:center"></div><div style="height:170px;display:grid;place-items:center"><div class="demo" id="dm">Box</div></div><div class="log" id="ac">Pick an animation.</div></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS="http://www.w3.org/2000/svg";
+const sec=[["lan","LAN and IP"],["tcp","TCP"],["flow","Flow"],["quic","QUIC"],["app","App"],["anim","Animations"]];
+$("#top").innerHTML=sec.map(s=>'<a href="#'+s[0]+'" data-s>'+s[1]+"</a>").join("");
+$$("[data-s]").forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute("href")).scrollIntoView()});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");$$("#top a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}}),{threshold:.15});$$("section").forEach(s=>io.observe(s));
+/* hero canvas */
+const cv=$("#cv"),cx=cv.getContext("2d");let N=[],W,Hh;
+function rs(){W=cv.width=cv.offsetWidth;Hh=cv.height=cv.offsetHeight;N=Array.from({length:Math.min(70,W/14)},()=>({x:Math.random()*W,y:Math.random()*Hh,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5}))}
+function dr(){cx.clearRect(0,0,W,Hh);const c=getComputedStyle(document.documentElement).getPropertyValue("--c1").trim()||"#22d3ee";cx.strokeStyle=c;cx.fillStyle=c;
+ N.forEach((a,i)=>{a.x=(a.x+a.vx+W)%W;a.y=(a.y+a.vy+Hh)%Hh;cx.globalAlpha=.8;cx.beginPath();cx.arc(a.x,a.y,2,0,7);cx.fill();for(let j=i+1;j<N.length;j++){const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.globalAlpha=(1-d/130)*.35;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}});requestAnimationFrame(dr)}
+
+/* tween */
+function tw(el,x1,y1,x2,y2,ms,cb){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);el.setAttribute("cx",x1+(x2-x1)*k);el.setAttribute("cy",y1+(y2-y1)*k);k<1?requestAnimationFrame(f):cb&&cb()})(t0)}
+/* LAN */
+const P={R0:[320,36],SW0:[130,130],Server0:[320,130],SW1:[510,130],PC0:[70,230],PC1:[190,230],PC2:[450,230],Laptop0:[570,230]};
+const par={PC0:"SW0",PC1:"SW0",PC2:"SW1",Laptop0:"SW1",SW0:"R0",SW1:"R0",Server0:"R0"};
+const IP={PC0:["192.168.10.10","2001:DB8:10::10","Lab"],PC1:["192.168.10.11","2001:DB8:10::11","Lab"],PC2:["192.168.20.10","2001:DB8:20::10","Library"],Laptop0:["192.168.20.11","2001:DB8:20::11","Library"],Server0:["192.168.30.10","2001:DB8:30::10","Server"]};
+$("#lines").innerHTML=Object.keys(par).map(k=>'<line class="ln" x1="'+P[k][0]+'" y1="'+P[k][1]+'" x2="'+P[par[k]][0]+'" y2="'+P[par[k]][1]+'"/>').join("");
+for(const k in P){const g=document.createElementNS(NS,"g");g.setAttribute("class","nd"+(k=="R0"?" r":k=="Server0"?" s":""));g.setAttribute("tabindex",0);const[x,y]=P[k];g.innerHTML='<rect x="'+(x-42)+'" y="'+(y-18)+'" width="84" height="36" rx="12"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle">'+k+"</text>";
+ const f=()=>$("#info").textContent=IP[k]?k+": "+IP[k][0]+" | "+IP[k][1]+" | "+IP[k][2]:k=="R0"?"Router0: gateway .1 / ::1 on all three segments":k+": "+(k=="SW0"?"Lab":"Library")+" switch";g.onclick=f;g.onkeydown=e=>e.key=="Enter"&&f();$("#nodes").appendChild(g)}
+const chain=n=>{const c=[n];while(par[n])c.push(n=par[n]);return c};
+function route(a,b){const A=chain(a),B=chain(b);const m=A.find(x=>B.includes(x));return[...A.slice(0,A.indexOf(m)+1),...B.slice(0,B.indexOf(m)).reverse()]}
+$("#ping").onclick=()=>{const s=$("#src").value,d=$("#dst").value,w=$("#wg").checked,o=$("#pout"),r=route(s,d),pts=r.map(n=>P[n]),cross=IP[s][2]!=IP[d][2];
+ $("#ping").disabled=true;o.className="log";o.textContent="Pinging "+IP[d][0]+" from "+IP[s][0]+"...";
+ const c=document.createElementNS(NS,"circle");c.setAttribute("r",8);c.setAttribute("fill","var(--c1)");$("#pk").innerHTML="";$("#pk").appendChild(c);
+ const stop=(w&&cross)?1:pts.length-1;let i=0;(function hop(){if(i>=stop){if(w&&cross){c.setAttribute("fill","var(--bad)");o.className="log bad";o.textContent="Destination host unreachable from "+IP[s][0]+".\nPackets: sent 4, received 0 (100% loss).\n\nDiagnosis: 192.168.10.254 is not a router. Use gateway 192.168.10.1."}else{c.setAttribute("fill","var(--c3)");o.className="log ok";o.textContent=Array(4).fill("Reply from "+IP[d][0]+": bytes=32 time="+(cross?Math.ceil(Math.random()*8+2):1)+"ms").join("\n")+"\nPackets: sent 4, received 4 (0% loss)."}$("#ping").disabled=false;return}
+  tw(c,pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],450,()=>{i++;hop()})})()};
+const v4=v=>/^\d{1,3}(\.\d{1,3}){3}$/.test(v)&&v.split(".").every(o=>+o<=255),v6=v=>{try{new URL("http://["+v+"]");return v.includes(":")}catch(e){return false}};
+$("#ipin").oninput=e=>{const v=e.target.value.trim(),o=$("#ipout"),M={10:"Lab",20:"Library",30:"Server"};if(!v){o.textContent="";return}
+ if(v4(v)){o.className="err ok";o.textContent="Valid IPv4. Segment: "+(M[v.split(".")[2]]||"outside plan")}else if(v6(v)){o.className="err ok";o.textContent="Valid IPv6. Segment: "+(/^2001:db8:(10|20|30):/i.test(v)?M[v.split(":")[2]]:"outside plan")}else{o.className="err bad";o.textContent="Not a valid IPv4 or IPv6 address."}};
+/* TCP */
+const TS=[["SYN","SYN","1000","0","8192",1],["SYN-ACK","SYN, ACK","5000","1001","65535",0],["ACK","ACK","1001","5001","8192",1]];let ts=0;
+function tren(){$("#tt").innerHTML=TS.slice(0,ts).map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td><td>"+r[4]+"</td></tr>").join("");$("#ar").innerHTML=TS.slice(0,ts).map((r,i)=>{const y=55+i*38;return'<line x1="'+(r[5]?60:540)+'" y1="'+y+'" x2="'+(r[5]?540:60)+'" y2="'+(y+20)+'" stroke="var(--c1)" stroke-width="2"/><text x="270" y="'+(y-4)+'">'+r[0]+"</text>"}).join("");$("#tn").disabled=ts>=3||tb;$("#tn").textContent=ts>=3?"Established":"Send next segment"}let tb=false;
+$("#tn").onclick=()=>{const r=TS[ts],y=55+ts*38;tb=true;$("#tn").disabled=true;tw($("#tp"),r[5]?60:540,y,r[5]?540:60,y+20,700,()=>{$("#tp").setAttribute("cx",-20);tb=false;ts++;tren()})};$("#tr").onclick=()=>{ts=0;tren()};tren();
+/* Flow */
+let base,ld,mk;
+function fr(){base=1;ld=false;mk={};$("#fl").textContent="Window "+$("#ws").value+". Press Send window.";fd()}
+function fd(){const w=+$("#ws").value;$("#wv").textContent=w;$("#sg").innerHTML=Array.from({length:10},(_,i)=>{const n=i+1;return'<span class="'+(mk[n]||(n>=base&&n<base+w?"win":""))+'">'+n+"</span>"}).join("")}
+$("#ws").oninput=fd;$("#fr").onclick=fr;
+$("#fs").onclick=()=>{if(base>10)return;const w=+$("#ws").value,end=Math.min(base+w-1,10),L=$("#fl");let t="Send "+base+" to "+end+" (window "+w+")\n";
+ if($("#ls").checked&&!ld&&base<=5&&end>=5){for(let n=base;n<5;n++)mk[n]="acked";mk[5]="lost";ld=true;base=5;L.textContent+="\n"+t+"Segment 5 lost. Timeout, then retransmit 5.";fd();setTimeout(()=>{delete mk[5];fd()},1000);return}
+ for(let n=base;n<=end;n++)mk[n]="acked";base=end+1;L.textContent+="\n"+t+"ACK "+base+", window "+w+(base>10?"\nAll data delivered.":"");fd()};fr();
+/* QUIC */
+function qr(){const r=+$("#rtt").value;$("#rv").textContent=r;$("#qb").innerHTML=[["TCP + TLS 1.3",2,"var(--c2)"],["QUIC",1,"var(--c1)"],["QUIC 0-RTT",0,"var(--c3)"]].map(x=>'<div class="bar" style="background:'+x[2]+";width:"+Math.max(24,x[1]*r/300*50)+'%">'+x[0]+": "+x[1]*r+" ms</div>").join("")}$("#rtt").oninput=qr;qr();
+/* App */
+const T=[],M={home:"p-home",rep:"p-rep",st:"p-st",ok:"p-ok"};
+function go(n){$$(".sc").forEach(s=>s.classList.toggle("on",s.id==M[n]));$$(".pn button").forEach(b=>b.classList.toggle("on",b.dataset.go==n))}$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+const SN=["Open","In progress","Closed"],SC=["var(--bad)","var(--warn)","var(--c3)"];
+function tl(){$("#tl").innerHTML=T.length?T.map((t,i)=>'<div class="st"><span><b>#'+(101+i)+" "+t.t+"</b><br><small>"+t.n+", "+t.i+'</small></span><button class="chip" data-i="'+i+'" style="background:'+SC[t.s]+'">'+SN[t.s]+"</button></div>").join(""):'<p style="color:var(--mute)">No tickets yet.</p>';$$("#tl .chip").forEach(b=>b.onclick=()=>{T[b.dataset.i].s=(T[b.dataset.i].s+1)%3;tl()})}
+function chk(){const n=$("#fn").value.trim(),r=$("#fr2").value.trim(),i=$("#fi").value.trim(),d=$("#fd").value.trim(),E={n:n?"":"Name is required.",r:/^[A-Za-z]{2}\d{5}$/.test(r)?"":"Use 2 letters and 5 digits, like CS21045.",i:v4(i)||v6(i)?"":"Enter a valid IPv4 or IPv6 address.",d:d.length>=10?"":"Write at least 10 characters."};for(const k in E)$("#e"+k).textContent=E[k];return Object.values(E).every(x=>!x)}
+$("#sb").onclick=()=>{if(!chk())return;T.push({n:$("#fn").value.trim(),i:$("#fi").value.trim(),t:$("#ft").value,s:0});$("#om").textContent="Ticket #"+(100+T.length)+" is open.";if($("#ft").value=="Wrong gateway"){$("#lt").textContent="Degraded";$("#ld").className="dot b"}["#fn","#fr2","#fi","#fd"].forEach(s=>$(s).value="");tl();go("ok")};tl();
+/* Anim */
+const A={Fade:["fade .8s ease-in","FadeTransition"],Slide:["slide .6s ease-out","SlideTransition"],Scale:["scale .5s ease-out","ScaleTransition"],Rotate:["spin .9s ease-in-out","RotationTransition"],Bounce:["bounce .9s ease","Curves.bounceOut"]};
+for(const k in A){const b=document.createElement("button");b.className="btn s g";b.textContent=k;b.onclick=()=>{const d=$("#dm");d.style.animation="none";void d.offsetWidth;d.style.animation=A[k][0];$("#ac").textContent="CSS: "+A[k][0]+"\nFlutter: "+A[k][1]};$("#ab").appendChild(b)}
+</script></body></html>
